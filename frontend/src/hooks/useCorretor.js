@@ -26,11 +26,7 @@ export default function useCorretor() {
       });
 
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.erro || `Erro ${response.status} do servidor.`);
-      }
-
+      if (!response.ok) throw new Error(data.erro || `Erro ${response.status}`);
       setResultado(data);
     } catch (err) {
       if (err.name === 'TypeError' && err.message.includes('fetch')) {
@@ -43,10 +39,8 @@ export default function useCorretor() {
     }
   };
 
-  const limpar = () => {
-    setResultado(null);
-    setErro(null);
-  };
+  const limpar = () => { setResultado(null); setErro(null); };
 
-  return { resultado, loading, erro, corrigir, limpar };
+  // Exposto para permitir carregar resultado salvo do histórico
+  return { resultado, loading, erro, corrigir, limpar, setResultado };
 }
